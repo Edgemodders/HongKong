@@ -17,16 +17,32 @@ The map is made with [EDGEmap](https://github.com/Edgemodders/EDGEmap), the EDGE
 [Changelog](docs/changelog.md)
 
 > [!NOTE]
-> **Status: the repo is set up (2026-12-10). Nothing is built here and there is nothing to install yet.** The map has been made and tried as test builds in the development game (the map screen, districts, pins, a place 12 km west of Night City, a way in and back); those notes are in REDnode's [docs/maps.md](https://github.com/Edgemodders/REDnode/blob/main/docs/maps.md). What goes into this mod, and how it is built and released, is not decided yet.
+> **Status: the repo is set up and builds the mod (2026-12-10). Nothing is released and there is nothing to install yet.** The map has been made and tried as test builds in the development game (the map screen, districts, pins, a place 12 km west of Night City, a way in and back); those notes are in REDnode's [docs/maps.md](https://github.com/Edgemodders/REDnode/blob/main/docs/maps.md). What goes into the first release is not decided yet.
 
 ## Repo layout
 
 | Folder | What |
 |---|---|
-| `mod.json` | The mod's id, name and version |
+| `mod.json` | The mod's id, name and version, what it needs, and where the build finds the map's project |
+| `tools/build.mjs` | Builds the two downloads into `out/` on a PC that has the game: the mod's zip and the starter project for EDGEmap |
+| `tools/release.mjs` | Makes the GitHub release from that build (and the Nexus upload); checks only, unless run with `--yes` |
+| `tools/check-repo.mjs` | Stops when a game file is tracked in git |
 | `docs/` | The changelog and the brand images |
 | `nexus/` | The Nexus Mods page's source and upload settings |
 | `tools/brand/` | The source of the banner, social picture, Nexus picture, icon and badges (`.\tools\brand\render.ps1`) |
+
+## Building and releasing
+
+The mod's archive holds changed copies of a few of the game's own files (the map screen, the menu list, the map entity), as most mods' archives do. So nothing built is kept in git: the repo holds what is ours, the build runs on a PC that has the game, and the downloads live on the [releases page](https://github.com/Edgemodders/HongKong/releases) and on Nexus Mods.
+
+| Step | Command | What it does |
+|---|---|---|
+| Bake | In VS Code, EDGEmap's **Add to Project** on the map | Writes the map into its project (`source/archive`, `source/resources`) |
+| Build | `node tools/build.mjs` | Packs the project with REDbridge and writes `out/HongKong-<version>.zip` (the mod, laid out like the game folder) and `out/HongKong-starter.zip` (the map file, the models, the icons: the project to open in EDGEmap, with no game file in it), with `out/build.json` naming the commit and each file's SHA-256 |
+| Check | `node tools/release.mjs` | Says whether the build may be released, and changes nothing |
+| Release | `node tools/release.mjs --yes` | Tags `v<version>` and makes the GitHub release with both zips; `--nexus` also uploads the mod's zip to its Nexus page |
+
+The build needs Node 20 or later, the game, REDbridge (as fetched by REDcode, EDGEdeck or REDnode) and the map's project (`mod.json`'s `project`, or `--project <folder>`).
 
 ## Map data
 
