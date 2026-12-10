@@ -8,6 +8,7 @@ Every hand test of the mod, with its steps for running again, and what a script 
 |---|---|
 | No game file is tracked in git | `node tools/check-repo.mjs` (the build and the release run it first) |
 | The build | `node tools/build.mjs`: 2026-12-10, a mod zip of eight files (13.3 MB) and a starter of 20 files (32 MB) |
+| The scripts compile | EDGEmap's `tools\check-scripts.ps1` on the baked project's scripts: 2026-12-10, 0 errors with redscript-cli beside Codeware and with the game's own compiler |
 | The walkable city's app, against a stand-in for REDnode | Run from the built zip on 2026-12-10, 13 checks: the ground is spawned first, then seven meshes at the map's origin (roads 2 m up, water 1 m, no footpaths); the weather is set clear when V is inside the map's bounds and given back once when V leaves; nothing changes in a menu; everything is placed again after a load; nothing is spawned with no save loaded. A stand-in cannot say what the game does |
 
 ## Hand tests
@@ -31,8 +32,10 @@ Before: the game closed. In EDGEdeck, switch **off** the test mods `hongkong`, `
 | 9 | Open the hub, **NIGHT CITY**, and click one of its fast travel pins | A loading screen, and V is back in Night City; the Mod log says the weather was given back |
 | 10 | Save, quit to the main menu, load the save | The Mod log says Hong Kong is in the world again |
 | 11 | Switch **Hong Kong** off in the launcher, then look west from the coast | The city is gone |
-| 12 | Quit, and read `r6\logs\redscript_rCURRENT.log` | No error |
+| 12 | With it still off, open the hub, **HONG KONG**, and click the fast travel pin at the pier | A message, titled Hong Kong, says the place is not in the world yet; V is not sent and the map stays open |
+| 13 | Close the message, switch **Hong Kong** on again, wait for the Mod log's `Hong Kong is in the world`, and click the pin again | V stands at the pier |
+| 14 | Quit, and read `r6\logs\redscript_rCURRENT.log` | No error |
 
-Not run yet. Unverified until it is: the baked map's own meshes placed in the world (the test builds placed the hand-built project's meshes, which are made the same way), and the baked map's fast travel pin together with this ground.
+Not run yet (and not runnable until RED4ext, redscript and Codeware support game 2.51). Unverified until it is: the ground check (Codeware's `IsPopulated` on the ground's tag, and the game's message box opened from the map screen), the baked map's own meshes placed in the world (the test builds placed the hand-built project's meshes, which are made the same way), and the baked map's fast travel pin together with this ground.
 
 Known and not part of this test: the ground is stepped and follows roof heights, not streets; a cell edge 1 m west of the landing drops 8 m; there are no drivable roads, people or interiors.

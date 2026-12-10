@@ -37,7 +37,15 @@ async function place() {
   try {
     if (!(await world.available())) return; // no save loaded, or no Codeware
     if (!ground && city.ground) {
-      const { id } = await world.spawn({ template: city.ground, position: { ...ORIGIN }, alwaysSpawned: true, wait: false });
+      // The tag is what the map's fast travel looks for (EDGEmap's script): with nothing of this
+      // tag in the world, a click on the travel point shows a message and V is not sent.
+      const { id } = await world.spawn({
+        template: city.ground,
+        position: { ...ORIGIN },
+        alwaysSpawned: true,
+        wait: false,
+        ...(city.groundTag ? { tags: [city.groundTag] } : {}),
+      });
       ground = id;
     }
     if (!meshes.length) {

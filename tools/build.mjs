@@ -165,6 +165,9 @@ if (fs.existsSync(appFrom)) {
     bounds: mapData.bounds,
     weather: mod.weather ?? null,
     ground: groundEnt ? groundEnt.replace(/\//g, "\\") : null,
+    // EDGEmap's tag for a map's spawned ground (its src/model.ts, groundTag): the map's travel
+    // waits for something of this tag when the map file says spawnedGround.
+    groundTag: mapData.spawnedGround ? `edgemap_${mapData.id}_ground` : null,
     meshes: cityMeshes,
   };
   fs.writeFileSync(path.join(appTo, "city.json"), JSON.stringify(city, null, 2) + "\n");
