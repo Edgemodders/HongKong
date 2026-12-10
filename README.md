@@ -30,7 +30,7 @@ The map is made with [EDGEmap](https://github.com/Edgemodders/EDGEmap), the EDGE
 
 ## Map data
 
-The city's shapes come from real map data: buildings, roads and coast from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, under the Open Database License), and terrain heights from NASA's SRTM. The Hong Kong in the game is a fictional one in Cyberpunk's world.
+The city's shapes come from real map data: buildings, roads and coast from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, under the Open Database License), and terrain heights from NASA's SRTM. The map's models are made from that data and are offered under the same Open Database License; the rest of the repo is MIT. The Hong Kong in the game is a fictional one in Cyberpunk's world.
 
 ## License
 

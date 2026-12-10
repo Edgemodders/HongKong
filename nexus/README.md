@@ -10,7 +10,7 @@ The source of the mod's Nexus Mods page lives here, so updates are edits in the 
 
 ## The page
 
-**The owner made the page on 2026-12-10; its number is not in `nexus.json` yet.** Once it is, run `node ../EDGErepo/tools/nexus/nexus.mjs pull` here and commit what it changed. Nothing has been pulled or pushed.
+**The page is mod 41086**, made by the owner on 2026-12-10 and pulled the same day (`node ../EDGErepo/tools/nexus/nexus.mjs pull`). The live description was Nexus's empty template, so `description.bbcode` here keeps the draft. Nothing has been pushed.
 
 ## The Nexus form
 
@@ -24,7 +24,7 @@ The source of the mod's Nexus Mods page lives here, so updates are edits in the 
 | Language | English |
 | Primary image | `docs/assets/brand/nexus.png` (the social layout with room for the EDGEmodders header the owner adds by hand), or `social.png` |
 | Requirements | REDnode (its Nexus page, mod 35419), with the version the first build needs. Others (Codeware, TweakXL, ArchiveXL) once the build says which |
-| Permissions | MIT for the mod. The map data keeps its own terms: OpenStreetMap, Open Database License, with the credit the description carries |
+| Permissions | MIT for the mod. The map's models keep the map data's terms: Open Database License (credit and share-alike), with the credit the description carries |
 | Tags | To choose with the first release |
 
 Tags cannot be set through Nexus's v3 API (only read): set them by hand on the page. Never list the owner's own account in the credits.

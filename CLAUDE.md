@@ -7,7 +7,7 @@ The work is done from the REDnode session for now (`../REDnode`), as EDGEmap's i
 ## Current status and next step
 
 - **Set up on 2026-12-10, at the owner's word:** README, changelog, `mod.json` (0.0.1, unreleased), the Nexus page source (`nexus/`), the brand (`tools/brand/`, images in `docs/assets/brand/`). **Nothing of the mod is built here and nothing is released.**
-- **The owner made the Nexus page the same day; its number is not in `nexus/nexus.json` yet.** Ask for it, add it as `"page"`, then pull (`node ../EDGErepo/tools/nexus/nexus.mjs pull`). No Nexus upload or page push until the owner says their Nexus account is fixed (REDnode's memory, "Nexus hold").
+- **The Nexus page is mod 41086** (made by the owner on 2026-12-10; in `nexus/nexus.json`, pulled the same day: the live description was Nexus's empty template, so `description.bbcode` keeps the repo's draft and differs from the page until a push). No Nexus upload or page push until the owner says their Nexus account is fixed (REDnode's memory, "Nexus hold").
 - **Where the map stands:** test builds run in the development game since November 2026. The hand-built one is the project `../Projects/HongKongMap` (the Blender scene, the models, the ground V walks on, the way in and back); EDGEmap's test project is `../Projects/HongKongEDGEmap` (one map file, baked by EDGEmap's Add to Project; never run in the game as of 2026-12-10). The notes are in REDnode's `docs/maps.md` and EDGEmap's `docs/design.md`.
 - **To decide with the owner before building here:**
   - What the mod holds: the baked map alone (the map screen, districts, gangs, pins), or also the walkable place (the ground, the fast travel, the weather, the roads), which today is partly a REDnode app (`map-place-spike`) and partly spike archives.
@@ -17,7 +17,7 @@ The work is done from the REDnode session for now (`../REDnode`), as EDGEmap's i
 
 ## Map data
 
-The models come from OpenStreetMap (© OpenStreetMap contributors, Open Database License) and NASA's SRTM heights. The credit is in the README and the Nexus description: keep it in every place the map is handed out. Whether the licence's terms are met for a release is the owner's call; until they say so, treat the models as not cleared for release.
+The models come from OpenStreetMap (© OpenStreetMap contributors, Open Database License) and NASA's SRTM heights. The credit is in the README and the Nexus description: keep it in every place the map is handed out. The owner's word on 2026-12-10: the models may be released if the credit and the share-alike terms are kept. So, with every download that holds the models: the credit (© OpenStreetMap contributors, with the link), a line saying the map models are under the Open Database License (not the repo's MIT), and the models themselves on offer in an open form (the GLBs of the EDGEmap starter project serve that). SRTM heights are public domain. This reading is the session's, not a lawyer's.
 
 ## Conventions
 
