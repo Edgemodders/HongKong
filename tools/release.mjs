@@ -5,8 +5,9 @@
 //   node tools/release.mjs --yes       makes the tag and the GitHub release
 //   node tools/release.mjs --yes --nexus
 //                                      then also uploads the mod's zip to its Nexus page (mod.json's
-//                                      page, nexus/nexus.json) with EDGErepo's Nexus tool, checked
-//                                      out beside this repo; needs the owner's Nexus key on this PC
+//                                      page, nexus/nexus.json) with EDGErepo's Nexus tool, cloned at
+//                                      its tag v1 as every Edgemodders release workflow does; needs
+//                                      the owner's Nexus key on this PC
 //
 // Run it only when the owner asks for a release, after every in-game test of the build has passed.
 // It stops unless: mod.json is not marked unreleased, docs/changelog.md has a section for the
@@ -81,7 +82,6 @@ if (build) {
 }
 if (nexus) {
   need(nexusLines.length, `the ${version} section has no Nexus summary (<!-- nexus ... -->)`);
-  need(fs.existsSync(path.join(root, "..", "EDGErepo", "tools", "nexus", "nexus.mjs")), "EDGErepo is not checked out beside this repo (../EDGErepo)");
 }
 need(run("gh", ["--version"]).status === 0, "the GitHub CLI (gh) is not installed");
 
@@ -111,7 +111,13 @@ if (made.status !== 0) {
 }
 
 if (nexus) {
-  const tool = path.join(root, "..", "EDGErepo", "tools", "nexus", "nexus.mjs");
+  // The Nexus tool every Edgemodders repo shares, at the tag its release workflows use.
+  const cloned = run("git", ["-c", "advice.detachedHead=false", "clone", "--quiet", "--depth", "1", "--branch", "v1", "https://github.com/Edgemodders/EDGErepo", path.join(work, "EDGErepo")], { cwd: work, stdio: "inherit" });
+  if (cloned.status !== 0) {
+    console.error("Nexus: EDGErepo could not be cloned at v1. The GitHub release is made; nothing was uploaded to Nexus.");
+    process.exit(1);
+  }
+  const tool = path.join(work, "EDGErepo", "tools", "nexus", "nexus.mjs");
   const nexusNotes = path.join(work, "nexus-notes.txt");
   fs.writeFileSync(nexusNotes, [...nexusLines, `Full changelog: https://github.com/Edgemodders/HongKong/blob/main/docs/changelog.md`].join("\n") + "\n");
   for (const step of [["check", "--version", version, "--notes", nexusNotes], ["release", "--version", version, "--zip", zips[0], "--notes", nexusNotes]]) {
