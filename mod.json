@@ -1,0 +1,10 @@
+{
+  "id": "hongkong",
+  "name": "Hong Kong",
+  "version": "0.0.1",
+  "unreleased": true,
+  "game": "2.5",
+  "requires": {
+    "rednode": "to be set with the first build"
+  }
+}

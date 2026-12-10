@@ -1,0 +1,10 @@
+{
+  "upload": {
+    "name": "Hong Kong",
+    "category": "main",
+    "primary": true,
+    "modManager": true,
+    "archivePrevious": true,
+    "description": "Hong Kong {version} for game 2.5. Needs REDnode."
+  }
+}

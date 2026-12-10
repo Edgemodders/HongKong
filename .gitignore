@@ -1,0 +1,23 @@
+# build output
+out/
+release/
+node_modules/
+*.zip
+
+# never commit game files, or data taken from them: archives, meshes, sectors, textures, names.
+# The baked map (its archive, its copies of the game's map screen and menu list) is built, never kept here.
+*.archive
+*.dll
+*.exe
+*.mesh
+*.streamingsector
+*.streamingblock
+*.xbm
+*.ent
+*.inkwidget
+*.inkmenu
+*.inkatlas
+packed/
+game-json/
+index/
+cache/
