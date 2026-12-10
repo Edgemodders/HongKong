@@ -17,7 +17,7 @@ Every hand test of the mod, with its steps for running again, and what a script 
 
 The first run of the mod as players get it. The walkable city is a preview and known to be incomplete: this test checks that the whole way works, not that the city is finished.
 
-Before: the game closed. In EDGEdeck, switch **off** the test mods `hongkong`, `hong-kong-map-17`, `hong-kong-roads-5` and `maps-test-2`, install `out\HongKong-0.0.1.zip` as a mod, switch it on and deploy. In REDnode's launcher, the **Map place spike** app must be off: it and the mod's own app would each place a city.
+Before: the game closed. In EDGEdeck, the mod's zip installed and on, and the test mods `hongkong`, `hong-kong-map-17`, `hong-kong-roads-5` and `maps-test-2` off (done on the dev PC on 2026-12-10: the mod is `hong-kong-0-0-1-player-mod-test-1`). In REDnode's launcher, the **Map place spike** app must be off: it and the mod's own app would each place a city.
 
 | # | Do | Expect |
 |---|---|---|
