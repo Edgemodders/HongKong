@@ -23,7 +23,7 @@ The source of the mod's Nexus Mods page lives here, so updates are edits in the 
 | Author | Edgemodders |
 | Language | English |
 | Primary image | `docs/assets/brand/nexus.png` (the social layout with room for the EDGEmodders header the owner adds by hand), or `social.png` |
-| Requirements | REDnode (its Nexus page, mod 35419), with the version the first build needs. Others (Codeware, TweakXL, ArchiveXL) once the build says which |
+| Requirements | RED4ext, redscript, Codeware and TweakXL for the map screen; REDnode 0.67.3 or later (its Nexus page, mod 35419) for the walkable city |
 | Permissions | MIT for the mod. The map's models keep the map data's terms: Open Database License (credit and share-alike), with the credit the description carries |
 | Tags | To choose with the first release |
 

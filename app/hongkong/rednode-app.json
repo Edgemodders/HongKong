@@ -1,0 +1,12 @@
+{
+  "id": "hongkong",
+  "name": "Hong Kong",
+  "version": "0.0.1",
+  "author": "Edgemodders",
+  "description": "The walkable Hong Kong: keeps the city and the ground under it in the world, 12 km west of Night City, so the Hong Kong map's fast travel point has somewhere to land, and keeps the weather clear while V is there. It has no window. Switching it off takes the city out of the world. Part of the Hong Kong mod.",
+  "main": "mod.mjs",
+  "requires": {
+    "rednode": ">=0.67.3",
+    "codeware": ">=1.14"
+  }
+}

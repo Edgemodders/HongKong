@@ -4,8 +4,13 @@
   "version": "0.0.1",
   "unreleased": true,
   "game": "2.5",
-  "requires": ["RED4ext", "redscript", "Codeware", "TweakXL"],
+  "requires": ["RED4ext", "redscript", "Codeware", "TweakXL", "REDnode 0.67.3 or later (for the walkable city)"],
   "project": "../Projects/HongKongEDGEmap",
   "map": "hongkong.edgemap.json",
-  "archive": "HongKongEDGEmap"
+  "archive": "HongKongEDGEmap",
+  "weather": "24h_weather_sunny",
+  "ground": {
+    "from": "../Projects/HongKongMap/source/archive",
+    "files": ["mod/hongkong/map/hk_ground.ent", "mod/hongkong/map/hk_ground.mesh"]
+  }
 }

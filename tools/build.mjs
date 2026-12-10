@@ -1,9 +1,10 @@
 // Builds the mod's two downloads on a PC that has the game, from the map's project:
 //
-//   out/HongKong-<version>.zip    the mod players install, laid out like the game folder
+//   out/HongKong-<version>.zip    the mod players install, laid out like the game folder: the
+//                                 baked map, the walkable city's ground and its REDnode app
 //   out/HongKong-starter.zip      the map's project for EDGEmap: the map file, the models, the icons
 //
-//   node tools/build.mjs [--project <folder>] [--game <folder>] [--bridge <REDbridge.exe>] [--no-pack]
+//   node tools/build.mjs [--project <folder>] [--game <folder>] [--bridge <REDbridge.exe>]
 //
 // Nothing built is kept in git (out/ is ignored; tools/check-repo.mjs stops a build when a game
 // file is tracked). The zips are handed out as release downloads by tools/release.mjs.
@@ -11,7 +12,8 @@
 // The project is an EDGEmap project already baked with Add to Project: `source/archive` holds
 // the baked map (with its changed copies of the game's map screen and menu list) and
 // `source/resources` the scripts and tweaks. This script packs `source/archive` with REDbridge
-// (its `project.pack`), which needs the game; `--no-pack` takes the project's own packed archive.
+// (its `project.pack`), which needs the game, together with the walkable city's ground, and adds
+// the REDnode app (app/hongkong) that places the city in the world.
 // The project's folder is `--project`, else HONGKONG_PROJECT, else mod.json's "project".
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -37,7 +39,6 @@ const mod = JSON.parse(fs.readFileSync(path.join(root, "mod.json"), "utf8"));
 const project = path.resolve(root, opt("--project") ?? process.env.HONGKONG_PROJECT ?? mod.project);
 const gameOpt = opt("--game");
 const bridgeOpt = opt("--bridge");
-const noPack = flag("--no-pack");
 const out = path.join(root, "out");
 const OSM = "https://www.openstreetmap.org/copyright";
 const ODBL = "https://opendatacommons.org/licenses/odbl/1-0/";
@@ -81,15 +82,24 @@ fs.mkdirSync(modDir, { recursive: true });
 
 // ---- the mod: the archive ----------------------------------------------------------------------
 
+// What is packed: the baked map, and the walkable city's ground (an unseen entity of collision
+// boxes following the terrain, built by tools/ground; mod.json's "ground" says where its built
+// files are). Both are gathered in out/archive, so the project itself is never written to.
+const packDir = path.join(out, "archive");
+for (const file of walk(sourceArchive)) copy(file, path.join(packDir, path.relative(sourceArchive, file)));
+const groundFiles = [];
+if (mod.ground) {
+  const from = path.resolve(root, mod.ground.from);
+  for (const rel of mod.ground.files) {
+    const file = path.join(from, rel);
+    if (!fs.existsSync(file)) fail(`a ground file is missing: ${file} (see tools/ground/README.md)`);
+    copy(file, path.join(packDir, rel));
+    groundFiles.push(rel.replace(/\\/g, "/"));
+  }
+}
+
 let packedBy;
-if (noPack) {
-  const packed = path.join(project, "packed", "archive", "pc", "mod", `${mod.archive}.archive`);
-  if (!fs.existsSync(packed)) fail(`--no-pack, and the project has no ${packed}`);
-  const newest = Math.max(...walk(sourceArchive).map((f) => fs.statSync(f).mtimeMs));
-  if (newest > fs.statSync(packed).mtimeMs) fail(`${path.basename(packed)} is older than the project's source/archive: pack again, or build without --no-pack`);
-  copy(packed, path.join(modDir, `${mod.archive}.archive`));
-  packedBy = "the project's own packed archive";
-} else {
+{
   const game = findGame(gameOpt);
   const exe = findBridge(bridgeOpt);
   if (!game) fail("the game folder was not found: pass --game");
@@ -98,7 +108,7 @@ if (noPack) {
   bridge.start();
   try {
     const info = await bridge.call("bridge.info");
-    const result = await bridge.call("project.pack", { dir: sourceArchive, outDir: modDir, modName: mod.archive });
+    const result = await bridge.call("project.pack", { dir: packDir, outDir: modDir, modName: mod.archive });
     for (const w of result.warnings ?? []) console.log(`warning: a path with capitals or spaces: ${w}`);
     console.log(`packed ${result.files} files into ${path.basename(result.archive)} with REDbridge ${info.version}`);
     packedBy = `REDbridge ${info.version}`;
@@ -122,14 +132,61 @@ if (fs.existsSync(resources)) {
   }
 }
 
+// ---- the mod: the walkable city, a REDnode app ------------------------------------------------
+
+// The app (app/hongkong) places the ground and the city's meshes in the world. What it places is
+// written here from the map file and what was packed: the baked map's own meshes, at full size.
+// How far each kind is lifted over the origin, so layers do not flicker through each other; a
+// kind not listed is not placed (footpaths were never tried in the world).
+const LIFT = { terrain: 0, water: 1, roads: 2, buildings: 0 };
+const mapData = JSON.parse(fs.readFileSync(mapFile, "utf8"));
+const appFrom = path.join(root, "app", mod.id);
+const appTo = path.join(stage, "red4ext", "plugins", "REDnode", "apps", mod.id);
+let cityMeshes = [];
+if (fs.existsSync(appFrom)) {
+  for (const file of walk(appFrom)) copy(file, path.join(appTo, path.relative(appFrom, file)));
+  const manifestFile = path.join(appTo, "rednode-app.json");
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+  manifest.version = mod.version;
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
+  const prefix = `mod/edgemap/${mapData.id}/${mapData.id}_`;
+  for (const file of walk(packDir).map((f) => path.relative(packDir, f).replace(/\\/g, "/")).sort()) {
+    const m = file.startsWith(prefix) && /^([a-z]+)_\d+\.mesh$/.exec(file.slice(prefix.length));
+    if (!m) continue;
+    if (!(m[1] in LIFT)) console.log(`not placed in the world (${m[1]}): ${file}`);
+    else cityMeshes.push({ mesh: file.replace(/\//g, "\\"), appearance: "default", lift: LIFT[m[1]] });
+  }
+  if (!cityMeshes.length) fail(`no baked mesh was found under ${prefix}*: the walkable city would be empty`);
+  const groundEnt = groundFiles.find((f) => f.endsWith(".ent"));
+  const city = {
+    id: mapData.id,
+    name: mapData.name,
+    origin: mapData.origin,
+    bounds: mapData.bounds,
+    weather: mod.weather ?? null,
+    ground: groundEnt ? groundEnt.replace(/\//g, "\\") : null,
+    meshes: cityMeshes,
+  };
+  fs.writeFileSync(path.join(appTo, "city.json"), JSON.stringify(city, null, 2) + "\n");
+}
+fs.rmSync(packDir, { recursive: true, force: true });
+
 const needs = (mod.requires ?? []).join(", ");
 fs.writeFileSync(
   path.join(modDir, "HongKong.README.txt"),
   crlf([
-    `Hong Kong ${mod.version}: a second city on Cyberpunk 2077's map screen. For game ${mod.game}.`,
+    `Hong Kong ${mod.version}: a second city on Cyberpunk 2077's map screen, with a preview of`,
+    `the same city as a place V can walk. For game ${mod.game}.`,
+    "",
+    "A modder's resource: it shows the whole way from a map made in EDGEmap to a city in",
+    "the game. The map screen is the finished part. The walkable city is a preview and",
+    "incomplete: plain map models at full size on stepped ground, no streets to drive,",
+    "no people, no interiors.",
     "",
     "Install: with a mod manager, or copy this zip's folders into the game folder.",
     `Needs: ${needs}.`,
+    "In the game, switch on Hong Kong in REDnode's launcher (F10) for the walkable city;",
+    "without it the map's fast travel point has no ground to land on.",
     "",
     "Source, notes and issues: https://github.com/Edgemodders/HongKong",
     "Made with EDGEmap: https://github.com/Edgemodders/EDGEmap",
