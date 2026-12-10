@@ -20,7 +20,7 @@ Before: the game closed. In EDGEdeck, switch **off** the test mods `hongkong`, `
 
 | # | Do | Expect |
 |---|---|---|
-| 1 | Start the game, load a save in Night City, press F10 and switch on **Hong Kong** in the launcher | The Mod log says `Hong Kong ready: 7 meshes` and, within a few seconds, `Hong Kong is in the world: the ground and 7 of 7 meshes` |
+| 1 | Start the game, load a save in Night City, press F10 and find **Hong Kong** in the launcher | It is switched on already (a new app starts on). The Mod log says `Hong Kong ready: 7 meshes` and, within a few seconds, `Hong Kong is in the world: the ground and 7 of 7 meshes` |
 | 2 | Open the hub | The MAP cell reads MAPS, with **HONG KONG** beside **NIGHT CITY** |
 | 3 | Open **HONG KONG** | The map opens on the Star Ferry Pier: buildings, roads, water, three pins, no V marker |
 | 4 | Move over each district | Its outline lights and the bar names it, with its badge and its gangs |
