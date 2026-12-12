@@ -36,6 +36,13 @@ Before: the game closed. In EDGEdeck, the mod's zip installed and on, and the te
 | 13 | Close the message, switch **Hong Kong** on again, wait for the Mod log's `Hong Kong is in the world`, and click the pin again | V stands at the pier |
 | 14 | Quit, and read `r6\logs\redscript_rCURRENT.log` | No error |
 
-Not run yet (and not runnable until RED4ext, redscript and Codeware support game 2.51). Unverified until it is: the ground check (Codeware's `IsPopulated` on the ground's tag, and the game's message box opened from the map screen), the baked map's own meshes placed in the world (the test builds placed the hand-built project's meshes, which are made the same way), and the baked map's fast travel pin together with this ground.
+**On game 2.51 with REDnode 0.92.x** (the owner's framework builds, 2026-12-11): the game runs again, so the test can be run. REDnode's weather calls are off on 2.51 until REDnode finds them again (its log says `Weather: not available: the node's code is not as on game 2.5`), so two expectations change, and neither is the mod's fault:
+
+- Step 6: the city may stand in whatever weather Night City has (fog or rain included). Judge the size, the buildings, the roads and the water only. The Mod log has a line starting `Weather:` with REDnode's refusal.
+- Step 9: the Mod log has another `Weather:` line, not "the weather was given back".
+
+The framework's script and the baked map's script compile against 2.51's script cache (0 errors with redscript-cli beside Codeware and with the game's scc.exe, 2026-12-11).
+
+Not run yet. Unverified until it is: the ground check (Codeware's `IsPopulated` on the ground's tag, and the game's message box opened from the map screen), the baked map's own meshes placed in the world (the test builds placed the hand-built project's meshes, which are made the same way), and the baked map's fast travel pin together with this ground.
 
 Known and not part of this test: the ground is stepped and follows roof heights, not streets; a cell edge 1 m west of the landing drops 8 m; there are no drivable roads, people or interiors.
