@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "unreleased": true,
   "game": "2.5",
-  "requires": ["RED4ext", "redscript", "Codeware", "TweakXL", "REDnode 0.67.3 or later (for the walkable city)"],
+  "requires": ["RED4ext", "redscript", "Codeware", "TweakXL", "ArchiveXL (for the walkable city's streets)", "REDnode 0.67.3 or later (for the walkable city)"],
   "project": "../Projects/HongKongEDGEmap",
   "map": "hongkong.edgemap.json",
   "archive": "HongKongEDGEmap",
@@ -12,5 +12,15 @@
   "ground": {
     "from": "../Projects/HongKongMap/source/archive",
     "files": ["mod/hongkong/map/hk_ground.ent", "mod/hongkong/map/hk_ground.mesh"]
+  },
+  "streets": {
+    "from": "../Projects/HongKongRoads/source/archive",
+    "files": [
+      "edgebuilder/hongkong_roads/hongkong_roads.streamingblock",
+      "edgebuilder/hongkong_roads/hongkong_roads.streamingsector",
+      "mod/hongkong/roads/hk_fill_col.ent",
+      "mod/hongkong/roads/hk_fill_col.mesh"
+    ],
+    "block": "edgebuilder\\hongkong_roads\\hongkong_roads.streamingblock"
   }
 }

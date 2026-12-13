@@ -98,6 +98,25 @@ if (mod.ground) {
   }
 }
 
+// The walkable city's streets: real streets near the pier laid as the game's own bended roads
+// in a world sector, with collision (the road fill spike; mod.json's "streets" says where its
+// built files are). ArchiveXL adds the sector's streaming block to the world, from the .xl file
+// written beside the archive.
+const streetFiles = [];
+if (mod.streets) {
+  const from = path.resolve(root, mod.streets.from);
+  for (const rel of mod.streets.files) {
+    const file = path.join(from, rel);
+    if (!fs.existsSync(file)) fail(`a streets file is missing: ${file}`);
+    copy(file, path.join(packDir, rel));
+    streetFiles.push(rel.replace(/\\/g, "/"));
+  }
+  fs.writeFileSync(
+    path.join(modDir, `${mod.archive}.archive.xl`),
+    ["# The walkable city's streets: ArchiveXL adds this streaming block to the world, so its sector streams in.", "streaming:", "  blocks:", `    - ${mod.streets.block}`, ""].join("\n"),
+  );
+}
+
 let packedBy;
 {
   const game = findGame(gameOpt);
@@ -183,8 +202,8 @@ fs.writeFileSync(
     "",
     "A modder's resource: it shows the whole way from a map made in EDGEmap to a city in",
     "the game. The map screen is the finished part. The walkable city is a preview and",
-    "incomplete: plain map models at full size on stepped ground, no streets to drive,",
-    "no people, no interiors.",
+    "incomplete: plain map models at full size on stepped ground, real streets only",
+    "round the Star Ferry Pier, no people, no interiors.",
     "",
     "Install: with a mod manager, or copy this zip's folders into the game folder.",
     `Needs: ${needs}.`,

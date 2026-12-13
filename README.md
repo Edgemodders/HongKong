@@ -12,7 +12,7 @@
 
 A Hong Kong starter map for Cyberpunk 2077: a second city on the game's map screen, with its own districts, gangs and pins, and a preview of the same city as a place V can travel to and walk. It is the in-game mod; the walkable city needs [REDnode](https://github.com/Edgemodders/REDnode).
 
-It is a **modder's resource**: it shows the whole way from a map made in EDGEmap to a city in the game. The map screen is the finished part. The walkable city is a preview and incomplete: plain map models at full size on stepped ground, with no streets to drive, no people and no interiors.
+It is a **modder's resource**: it shows the whole way from a map made in EDGEmap to a city in the game. The map screen is the finished part. The walkable city is a preview and incomplete: plain map models at full size on stepped ground, with real streets only round the Star Ferry Pier, no people and no interiors.
 
 The map is made with [EDGEmap](https://github.com/Edgemodders/EDGEmap), the EDGE platform's map making tool for VS Code. This mod is what EDGEmap's Hong Kong starter project becomes once it is baked.
 

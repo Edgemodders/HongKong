@@ -23,7 +23,7 @@ Before: the game closed. In EDGEdeck, the mod's zip installed and on, and the te
 |---|---|---|
 | 1 | Start the game, load a save in Night City, press F10 and find **Hong Kong** in the launcher | It is switched on already (a new app starts on). The Mod log says `Hong Kong ready: 7 meshes` and, within a few seconds, `Hong Kong is in the world: the ground and 7 of 7 meshes` |
 | 2 | Open the hub | The MAP cell reads MAPS, with **HONG KONG** beside **NIGHT CITY** |
-| 3 | Open **HONG KONG** | The map opens on the Star Ferry Pier: buildings, roads, water, three pins, no V marker |
+| 3 | Open **HONG KONG** | The map opens on the Star Ferry Pier: buildings, roads, water, its pins (three in the run of 2026-12-13, eleven since the build of that day), no V marker |
 | 4 | Move over each district | Its outline lights and the bar names it, with its badge and its gangs |
 | 5 | Click the fast travel pin at the pier | The menus close and V stands at the pier in Hong Kong, on the ground, not falling |
 | 6 | Look: is the city round V at full size, with buildings, roads and water, in clear weather? | Yes |
@@ -49,9 +49,9 @@ The framework's script and the baked map's script compile against 2.51's script 
 |---|---|---|
 | 12 | The message appeared and closed, and then the map had no cursor and would not move. Opening the inventory and coming back, and closing the map, cleared it | The message has a cursor of its own, and the press that closes it reaches the map too; the map was left without its cursor (and possibly in a drag that never ended). Which of the two it was is not known |
 
-**The fix** (EDGEmap c581222, in the framework's script; the mod built again with it on 2026-12-13; compiles against 2.51 with redscript-cli beside Codeware and with the game's own compiler; **not run in the game**): when the message closes the map takes its cursor back and ends any drag, and while the message shows the map leaves presses alone.
+**The fix** (EDGEmap c581222, in the framework's script; the mod built again with it on 2026-12-13; compiles against 2.51 with redscript-cli beside Codeware and with the game's own compiler; passed its retest in the game the same day, below): when the message closes the map takes its cursor back and ends any drag, and while the message shows the map leaves presses alone.
 
-**Retest (not run)**, with the rebuilt mod deployed (done on the dev PC on 2026-12-13: EDGEdeck mod `hong-kong-0-0-1-player-mod-test-2`):
+**Retest**, with the rebuilt mod deployed (done on the dev PC on 2026-12-13: EDGEdeck mod `hong-kong-0-0-1-player-mod-test-2`). **Passed: the owner, 2026-12-13, all 4 steps.** Seen in that run, and what was done about it, under "Streets and more fast travel points" below: the weather was foggy or hazy, the streets of the road tests were gone, and V seemed a little below the ground.
 
 | # | Do | Expect |
 |---|---|---|
@@ -60,4 +60,29 @@ The framework's script and the baked map's script compile against 2.51's script 
 | 3 | Click the pin again, close the message again | The same |
 | 4 | Switch **Hong Kong** on, wait for the Mod log's `Hong Kong is in the world`, and click the pin | V stands at the pier |
 
-Known and not part of this test: the ground is stepped and follows roof heights, not streets; a cell edge 1 m west of the landing drops 8 m; there are no drivable roads, people or interiors.
+Known and not part of this test: the ground is stepped and follows roof heights, not streets; a cell edge 1 m west of the landing drops 8 m; there are no people or interiors.
+
+### Streets and more fast travel points (0.0.1, built 2026-12-13)
+
+What the owner saw in the retest's run, and what the build of 2026-12-13 does about each:
+
+| Seen | What it is | Done |
+|---|---|---|
+| The streets of the road tests were gone | They were a test mod of their own (`hong-kong-roads-5`), switched off for the player mod's test | The mod's archive now holds them (`mod.json`'s `streets`): 54 runs of real streets within 600 m of the pier, 5.9 km, laid as the game's own bended roads in a world sector, with collision. ArchiveXL adds the sector to the world, so the mod needs ArchiveXL now |
+| V seemed a little below the ground | V stands on the unseen stepped ground, while the map's flat road model is drawn 2 m over the map's origin heights and the terrain model is smooth | On the streets V stands on the street's own collision, at its surface. Off the streets it is as before |
+| One fast travel point | | Eight more: Salisbury Road, Canton Road, Nathan Road and Mody Road (on the laid streets), and Central, Mong Kok, Sham Shui Po and Kowloon Walled City (on the stepped ground, at the middle of a ground cell, no street there) |
+| Foggy or hazy weather | REDnode's weather calls are off on game 2.51 (its log: `Weather: not available: the node's code is not as on game 2.5`), so the app cannot set clear weather and the city stands in Night City's weather | Nothing in the mod: it clears by itself once REDnode finds the weather calls on 2.51 again |
+
+Before: the game closed; in EDGEdeck the new build on and the earlier test builds off; ArchiveXL installed.
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Load a save, open the hub, **HONG KONG** | The map has nine fast travel points: the pier, four more round Tsim Sha Tsui, and one in each of Central, Mong Kok, Sham Shui Po and Kowloon Walled City |
+| 2 | Click **Salisbury Road** | V stands on a street: a road surface with lane markings under V's feet |
+| 3 | Look: is V standing on the street's surface, not sunk into it? | Yes |
+| 4 | Walk along the street to a junction and onto the next street | V stays on the road; junctions are gaps of bare ground between streets, a step down and up |
+| 5 | Open the map and click **Nathan Road**, then **Canton Road**, then **Mody Road** | Each time V stands on a street |
+| 6 | Click **Central**, **Mong Kok**, **Sham Shui Po** and **Kowloon Walled City** in turn | Each time V lands on the ground among buildings and does not fall. There is no street there: V stands on the unseen stepped ground |
+| 7 | Look: from the pier, are the streets there as in the road tests? | Yes |
+
+Not run. Unverified until it is: the streets' sector loading from the mod's own archive (in the road tests it was an archive of its own), and each new point's height (taken from the street's laid height, or the ground cell's top).
