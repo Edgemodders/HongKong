@@ -51,7 +51,7 @@ The framework's script and the baked map's script compile against 2.51's script 
 
 **The fix** (EDGEmap c581222, in the framework's script; the mod built again with it on 2026-12-13; compiles against 2.51 with redscript-cli beside Codeware and with the game's own compiler; **not run in the game**): when the message closes the map takes its cursor back and ends any drag, and while the message shows the map leaves presses alone.
 
-**Retest (not run)**, with the rebuilt mod deployed:
+**Retest (not run)**, with the rebuilt mod deployed (done on the dev PC on 2026-12-13: EDGEdeck mod `hong-kong-0-0-1-player-mod-test-2`):
 
 | # | Do | Expect |
 |---|---|---|
