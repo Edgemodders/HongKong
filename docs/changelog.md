@@ -11,7 +11,6 @@ New: Hong Kong on the game's map screen, beside Night City: five districts, thei
 New: A preview of the walkable city, 12 km west of Night City, with real streets round the Star Ferry Pier.
 New: HongKong-starter.zip on GitHub: the map's project for EDGEmap, to open and change.
 Needs: Game 2.51, RED4ext, redscript, Codeware, TweakXL, ArchiveXL and REDnode.
-Full changelog: https://github.com/Edgemodders/HongKong/blob/main/docs/changelog.md
 -->
 
 The first release, for game 2.51.

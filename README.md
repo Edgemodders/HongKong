@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/brand/badges/status.svg" alt="status: 0.0.1 tested">
+  <img src="docs/assets/brand/badges/status.svg" alt="status: v0.0.1">
   <img src="docs/assets/brand/badges/game.svg" alt="game: Cyberpunk 2077">
   <a href="https://github.com/Edgemodders/REDnode"><img src="docs/assets/brand/badges/needs.svg" alt="needs: REDnode"></a>
   <a href="https://github.com/Edgemodders/EDGEmap"><img src="docs/assets/brand/badges/made.svg" alt="made with: EDGEmap"></a>
@@ -19,7 +19,7 @@ The map is made with [EDGEmap](https://github.com/Edgemodders/EDGEmap), the EDGE
 [Changelog](docs/changelog.md)
 
 > [!NOTE]
-> **Status: 0.0.1 is built and passed its tests in the game on 2026-12-13 (game 2.51); its first release is being prepared, and there is nothing to install yet.** It holds the map screen and the walkable preview with real streets round the Star Ferry Pier. It needs RED4ext, redscript, Codeware, TweakXL, ArchiveXL and [REDnode](https://github.com/Edgemodders/REDnode), all in builds for game 2.51. The tests are in [docs/testing.md](docs/testing.md); the earlier notes on how the map was made are in REDnode's [docs/maps.md](https://github.com/Edgemodders/REDnode/blob/main/docs/maps.md).
+> **Status: 0.0.1 released on 2026-12-13, for game 2.51**, the first release: the map screen, and a preview of the walkable city with real streets round the Star Ferry Pier. The downloads are on the [releases page](https://github.com/Edgemodders/HongKong/releases): the mod's zip, and `HongKong-starter.zip`, the map's project for EDGEmap. It needs RED4ext, redscript, Codeware, TweakXL, ArchiveXL and [REDnode](https://github.com/Edgemodders/REDnode), all in builds for game 2.51, which are not all out yet: until they are, the mod's Nexus page stays unpublished. The tests are in [docs/testing.md](docs/testing.md).
 
 ## Repo layout
 

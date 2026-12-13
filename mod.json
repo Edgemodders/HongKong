@@ -2,7 +2,6 @@
   "id": "hongkong",
   "name": "Hong Kong",
   "version": "0.0.1",
-  "unreleased": true,
   "game": "2.51",
   "requires": ["RED4ext", "redscript", "Codeware", "TweakXL", "ArchiveXL (for the walkable city's streets)", "REDnode 0.67.3 or later (for the walkable city)"],
   "project": "../Projects/HongKongEDGEmap",
