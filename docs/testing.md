@@ -73,7 +73,7 @@ What the owner saw in the retest's run, and what the build of 2026-12-13 does ab
 | One fast travel point | | Eight more: Salisbury Road, Canton Road, Nathan Road and Mody Road (on the laid streets), and Central, Mong Kok, Sham Shui Po and Kowloon Walled City (on the stepped ground, at the middle of a ground cell, no street there) |
 | Foggy or hazy weather | REDnode's weather calls are off on game 2.51 (its log: `Weather: not available: the node's code is not as on game 2.5`), so the app cannot set clear weather and the city stands in Night City's weather | Nothing in the mod: it clears by itself once REDnode finds the weather calls on 2.51 again |
 
-Before: the game closed; in EDGEdeck the new build on and the earlier test builds off; ArchiveXL installed.
+Before: the game closed; in EDGEdeck the new build on and the earlier test builds off; ArchiveXL installed (done on the dev PC on 2026-12-13: EDGEdeck mod `hong-kong-0-0-1-player-mod-test-3`).
 
 | # | Do | Expect |
 |---|---|---|
