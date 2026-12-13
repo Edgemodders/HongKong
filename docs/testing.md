@@ -43,6 +43,21 @@ Before: the game closed. In EDGEdeck, the mod's zip installed and on, and the te
 
 The framework's script and the baked map's script compile against 2.51's script cache (0 errors with redscript-cli beside Codeware and with the game's scc.exe, 2026-12-11).
 
-Not run yet. Unverified until it is: the ground check (Codeware's `IsPopulated` on the ground's tag, and the game's message box opened from the map screen), the baked map's own meshes placed in the world (the test builds placed the hand-built project's meshes, which are made the same way), and the baked map's fast travel pin together with this ground.
+**The owner's run, 2026-12-13** (dev PC, game 2.51, the build of 2026-12-10): every step as written except step 12. **Partly passed: one fault.** The run verifies what was unverified before it: the ground check and its message, the baked map's own meshes placed in the world, and the baked map's fast travel pin together with this ground.
+
+| Step | Seen | What it is |
+|---|---|---|
+| 12 | The message appeared and closed, and then the map had no cursor and would not move. Opening the inventory and coming back, and closing the map, cleared it | The message has a cursor of its own, and the press that closes it reaches the map too; the map was left without its cursor (and possibly in a drag that never ended). Which of the two it was is not known |
+
+**The fix** (EDGEmap c581222, in the framework's script; the mod built again with it on 2026-12-13; compiles against 2.51 with redscript-cli beside Codeware and with the game's own compiler; **not run in the game**): when the message closes the map takes its cursor back and ends any drag, and while the message shows the map leaves presses alone.
+
+**Retest (not run)**, with the rebuilt mod deployed:
+
+| # | Do | Expect |
+|---|---|---|
+| 1 | Load a save in Night City, switch **Hong Kong** off in the launcher, open the hub, **HONG KONG**, and click the fast travel pin at the pier | The message, titled Hong Kong |
+| 2 | Close the message | The map's cursor is there and the map moves, zooms and shows tooltips as before, with no other screen opened |
+| 3 | Click the pin again, close the message again | The same |
+| 4 | Switch **Hong Kong** on, wait for the Mod log's `Hong Kong is in the world`, and click the pin | V stands at the pier |
 
 Known and not part of this test: the ground is stepped and follows roof heights, not streets; a cell edge 1 m west of the landing drops 8 m; there are no drivable roads, people or interiors.
