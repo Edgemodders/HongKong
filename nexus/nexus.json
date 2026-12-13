@@ -6,12 +6,12 @@
     "primary": true,
     "modManager": true,
     "archivePrevious": true,
-    "description": "Hong Kong {version} for game 2.5. Needs REDnode."
+    "description": "Hong Kong {version} for game 2.51. Needs RED4ext, redscript, Codeware, TweakXL, ArchiveXL and REDnode."
   },
   "mod": "14315126038654",
   "pulled": {
-    "sha256": "e88e9f9149515b2c8b8b2d5c00bc829cf0233541f0d737c25f86055af384ab8a",
-    "at": "2026-12-10T20:43:18.354Z",
+    "sha256": "55310434945db9dde652f6448b4150d07864a938a7e9d49d093d8566cd18f57c",
+    "at": "2026-12-13T17:18:55.535Z",
     "version": "1.0"
   }
 }

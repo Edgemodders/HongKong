@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/brand/badges/status.svg" alt="status: set up, not built">
+  <img src="docs/assets/brand/badges/status.svg" alt="status: 0.0.1 tested">
   <img src="docs/assets/brand/badges/game.svg" alt="game: Cyberpunk 2077">
   <a href="https://github.com/Edgemodders/REDnode"><img src="docs/assets/brand/badges/needs.svg" alt="needs: REDnode"></a>
   <a href="https://github.com/Edgemodders/EDGEmap"><img src="docs/assets/brand/badges/made.svg" alt="made with: EDGEmap"></a>
@@ -19,7 +19,7 @@ The map is made with [EDGEmap](https://github.com/Edgemodders/EDGEmap), the EDGE
 [Changelog](docs/changelog.md)
 
 > [!NOTE]
-> **Status: the repo is set up and builds the mod (2026-12-10). Nothing is released and there is nothing to install yet.** The map has been made and tried as test builds in the development game (the map screen, districts, pins, a place 12 km west of Night City, a way in and back); those notes are in REDnode's [docs/maps.md](https://github.com/Edgemodders/REDnode/blob/main/docs/maps.md). The first release holds the map screen and the walkable preview; the built mod has not been run in the game yet ([docs/testing.md](docs/testing.md)).
+> **Status: 0.0.1 is built and passed its tests in the game on 2026-12-13 (game 2.51); its first release is being prepared, and there is nothing to install yet.** It holds the map screen and the walkable preview with real streets round the Star Ferry Pier. It needs RED4ext, redscript, Codeware, TweakXL, ArchiveXL and [REDnode](https://github.com/Edgemodders/REDnode), all in builds for game 2.51. The tests are in [docs/testing.md](docs/testing.md); the earlier notes on how the map was made are in REDnode's [docs/maps.md](https://github.com/Edgemodders/REDnode/blob/main/docs/maps.md).
 
 ## Repo layout
 

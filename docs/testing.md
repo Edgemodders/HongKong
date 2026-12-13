@@ -85,4 +85,4 @@ Before: the game closed; in EDGEdeck the new build on and the earlier test build
 | 6 | Click **Central**, **Mong Kok**, **Sham Shui Po** and **Kowloon Walled City** in turn | Each time V lands on the ground among buildings and does not fall. There is no street there: V stands on the unseen stepped ground |
 | 7 | Look: from the pier, are the streets there as in the road tests? | Yes |
 
-Not run. Unverified until it is: the streets' sector loading from the mod's own archive (in the road tests it was an archive of its own), and each new point's height (taken from the street's laid height, or the ground cell's top).
+**Passed: the owner, 2026-12-13, dev PC, game 2.51, all 7 steps as written** (EDGEdeck mod `hong-kong-0-0-1-player-mod-test-3`). It verifies the streets' sector loading from the mod's own archive and each new point's height.
