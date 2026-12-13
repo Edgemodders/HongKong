@@ -22,7 +22,7 @@ The source of the mod's Nexus Mods page lives here, so updates are edits in the 
 | Brief overview | To write with the first release (255 characters at most) |
 | Author | Edgemodders |
 | Language | English |
-| Primary image | `docs/assets/brand/nexus.png` (the social layout with room for the EDGEmodders header the owner adds by hand), or `social.png` |
+| Primary image | `docs/assets/brand/nexus.png` (the owner's picture: `nexus-base.png`, which `render.ps1` draws, with the EDGEmodders header added by hand) |
 | Requirements | RED4ext, redscript, Codeware and TweakXL for the map screen; REDnode 0.67.3 or later (its Nexus page, mod 35419) for the walkable city |
 | Permissions | MIT for the mod. The map's models keep the map data's terms: Open Database License (credit and share-alike), with the credit the description carries |
 | Tags | To choose with the first release |
@@ -37,7 +37,8 @@ All drawn from `tools/brand/` by `.\tools\brand\render.ps1`:
 |---|---|---|
 | `docs/assets/brand/banner.png` | 2560 x 640 | The top of the description and of the README (loaded from GitHub) |
 | `docs/assets/brand/social.png` | 1280 x 640 | GitHub's social preview (Settings > General), and links shared on social sites |
-| `docs/assets/brand/nexus.png` | 1280 x 640 | The Nexus page's primary image: the social layout 55 px lower, with room at the top for the EDGEmodders header |
+| `docs/assets/brand/nexus-base.png` | 1280 x 640 | Drawn by `render.ps1`: the social layout 55 px lower, with room at the top for the EDGEmodders header |
+| `docs/assets/brand/nexus.png` | 1280 x 640 | The Nexus page's primary image: the owner's own, `nexus-base.png` with the header added by hand. Not drawn by the script, so a new render never replaces it |
 | `docs/assets/brand/icon.png` | 256 x 256 | The icon |
 
 ## The download and updating the page

@@ -39,4 +39,4 @@ They are REDnode's (`../REDnode/CLAUDE.md`, Conventions), which this repo follow
 
 ## Brand
 
-`.\tools\brand\render.ps1` draws `banner.png` (2560 x 640), `social.png` and `nexus.png` (1280 x 640; the Nexus one leaves room at the top for the EDGEmodders header the owner adds by hand), `icon.png` (256 x 256) and the README's badges from `tools/brand/brand.html`, `icon.html` and `badges.py`. For the owner to do on GitHub: upload `docs/assets/brand/social.png` as the repo's social preview (Settings > General).
+`.\tools\brand\render.ps1` draws `banner.png` (2560 x 640), `social.png` and `nexus-base.png` (1280 x 640; the Nexus one leaves room at the top for the EDGEmodders header; `nexus.png` is the owner's own picture with that header added by hand, committed at the owner's word on 2026-12-12 and never drawn by the script), `icon.png` (256 x 256) and the README's badges from `tools/brand/brand.html`, `icon.html` and `badges.py`. For the owner to do on GitHub: upload `docs/assets/brand/social.png` as the repo's social preview (Settings > General).
