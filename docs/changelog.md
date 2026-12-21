@@ -4,6 +4,10 @@ What changed in each release of the Hong Kong mod, newest first. Lines are group
 
 ## Unreleased
 
+**Changed**
+
+- The walkable city asks for REDnode 0.97.0 or later, the first REDnode for game 2.51 (it said 0.67.3).
+
 ## 0.0.1 (2026-12-13)
 
 <!-- nexus

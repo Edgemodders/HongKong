@@ -23,7 +23,7 @@ The source of the mod's Nexus Mods page lives here, so updates are edits in the 
 | Author | Edgemodders |
 | Language | English |
 | Primary image | `docs/assets/brand/nexus.png` (the owner's picture: `nexus-base.png`, which `render.ps1` draws, with the EDGEmodders header added by hand) |
-| Requirements | RED4ext, redscript, Codeware and TweakXL for the map screen; REDnode (its Nexus page, mod 35419) and ArchiveXL for the walkable city; all in builds for game 2.51 |
+| Requirements | RED4ext, redscript, Codeware and TweakXL for the map screen; REDnode (its Nexus page, mod 35419) and ArchiveXL for the walkable city; for game 2.51: RED4ext 1.32.0, Codeware 1.22.0, TweakXL 1.13.0, ArchiveXL 1.29.0 and REDnode 0.97.0, or later |
 | Permissions | Nexus's v3 API cannot set them: the owner sets them on the page. MIT for the mod. The map's models keep the map data's terms: Open Database License 1.0 (credit and share-alike), https://opendatacommons.org/licenses/odbl/1-0/, with the credit "© OpenStreetMap contributors", https://www.openstreetmap.org/copyright |
 | Tags | To choose with the first release |
 
