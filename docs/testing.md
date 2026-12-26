@@ -62,6 +62,8 @@ The framework's script and the baked map's script compile against 2.51's script 
 
 Known and not part of this test: the ground is stepped and follows roof heights, not streets; a cell edge 1 m west of the landing drops 8 m; there are no people or interiors.
 
+**On the released frameworks, asked for 2026-12-26** (the owner: "Yes, I will run the Hong Kong mod on the released frameworks before publishing; put its steps on the Current Tests page"; dashboard MP13, which MP11, publishing the Nexus pages, waits on). The same 14 steps as above, on the released 0.0.1 zip and the frameworks' releases for 2.51 (RED4ext 1.32.0, Codeware 1.22.0, TweakXL 1.13.0, ArchiveXL 1.29.0, REDnode 0.97.0 or later), not the owner's earlier builds they ran on so far. On the Current Tests page under Hong Kong. Before it: the game folder whole again after it was emptied on 2026-12-20 (the owner repairs it), and the mod and the frameworks deployed through EDGEdeck. If REDnode's weather calls are still off on 2.51, steps 6 and 9 read as in the note above. Not run yet.
+
 ### Streets and more fast travel points (0.0.1, built 2026-12-13)
 
 What the owner saw in the retest's run, and what the build of 2026-12-13 does about each:
