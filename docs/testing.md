@@ -68,6 +68,18 @@ Known and not part of this test: the ground is stepped and follows roof heights,
 
 **Deployed for it, 2026-12-30 03:42, at the owner's yes** (by EDGEweb's session, one deploy for the night): the released zip as EDGEdeck mod `hong-kong-0-0-1-released-mp13` (`out/HongKong-0.0.1.zip`, the same bytes as the GitHub release v0.0.1's asset, sha256 984e1e02...), on, with `hong-kong-0-0-1-player-mod-test-3` off; and the official frameworks: TweakXL 1.13.2 in place of the owner's fork build, ArchiveXL 1.29.6, Codeware 1.23.1, RED4ext 1.32.3, redscript 0.5.32. Ready to run; the game not started with it yet. Who runs which step (told to EDGEweb the same night): a script with real mouse and keyboard input can take steps 1 to 6 and 8 to 14 (5, 9, 12 and 13 only with real clicks, since the click path is what they test; 10 if it can drive the main menu); step 7, the walk, is the owner's.
 
+**Run by EDGEweb's script, 2026-12-30, 17:57 to 18:03** (the released 0.0.1 and the official frameworks above; handoff MP13-MP13-r1). **Partly run: steps 1, 2, 6, 7, 10, 11 and 14 as expected; steps 3, 4, 5, 8, 9, 12 and 13 are left for the owner's own clicks.** The game's menu cursor follows the real Windows pointer, not `game_input`'s mouse moves, so a script cannot click the map screen (REDnode's docs/game-tests.md has it, with a `{ point }` step as the candidate mend).
+
+| Step | Result |
+|---|---|
+| 1 | As expected: `ready: 7 meshes`, then `the ground and 7 of 7 meshes` |
+| 2 | As expected: MAPS, with NIGHT CITY and HONG KONG |
+| 6 | As expected: V at the pier's pin (-11147, -150) stood at z 38.47, reached by teleport, not by the map's click; city, water, roads and the island's skyline round V. The weather was set to sunny, so the app's weather hold works with REDnode's calls back on 2.51 |
+| 7 | As expected: from the pier about 120 m to (-11047, -92) and back, z 38.35 to 38.47 all the way; a step up between ground cells stopped the walk there |
+| 10 | As expected: two loads, the first from the main menu, each followed by `is in the world`. No save was made |
+| 11 | As expected, seen from Salisbury Road with V on the street's own collision: switched off, all seven meshes gone within 3 s and the streets stay; on again, back within 7 s. Leaving by teleport: `weather given back` |
+| 14 | As expected: no error |
+
 ### Streets and more fast travel points (0.0.1, built 2026-12-13)
 
 What the owner saw in the retest's run, and what the build of 2026-12-13 does about each:
