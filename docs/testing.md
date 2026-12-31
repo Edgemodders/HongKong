@@ -80,6 +80,8 @@ Known and not part of this test: the ground is stepped and follows roof heights,
 | 11 | As expected, seen from Salisbury Road with V on the street's own collision: switched off, all seven meshes gone within 3 s and the streets stay; on again, back within 7 s. Leaving by teleport: `weather given back` |
 | 14 | As expected: no error |
 
+**Passed: the owner, 2026-12-30, about 19:05** (the same build and frameworks, REDnode 0.106.3; passed on by EDGEweb): the seven steps left, 3, 4, 5, 8, 9, 12 and 13, by the owner's own clicks: "All the hong kong tests pass." The Mod log bears out two of them: 19:05:45 `V left Hong Kong: weather given back` (9), and 19:06:22 `Stopped`, then 19:06:46 `Hong Kong is in the world: the ground and 7 of 7 meshes, in 239 ms` (13). **With the script's seven above, all 14 steps have passed on the released 0.0.1 and the frameworks' official releases for 2.51** (MP13 done). Publishing the two Nexus pages (MP11) is the owner's next item.
+
 ### Streets and more fast travel points (0.0.1, built 2026-12-13)
 
 What the owner saw in the retest's run, and what the build of 2026-12-13 does about each:

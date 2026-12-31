@@ -19,7 +19,7 @@ The map is made with [EDGEmap](https://github.com/Edgemodders/EDGEmap), the EDGE
 [Changelog](docs/changelog.md)
 
 > [!NOTE]
-> **Status: 0.0.1 released on 2026-12-13, for game 2.51**, the first release: the map screen, and a preview of the walkable city with real streets round the Star Ferry Pier. The downloads are on the [releases page](https://github.com/Edgemodders/HongKong/releases): the mod's zip, and `HongKong-starter.zip`, the map's project for EDGEmap. It needs RED4ext, redscript, Codeware, TweakXL, ArchiveXL and [REDnode](https://github.com/Edgemodders/REDnode), in their builds for game 2.51, all out since 2026-12-14: RED4ext 1.32.0, Codeware 1.22.0, TweakXL 1.13.0, ArchiveXL 1.29.0 and REDnode 0.97.0, or later. The mod's tests ran on earlier 2.51 builds of them, and its Nexus page is not published yet. The tests are in [docs/testing.md](docs/testing.md).
+> **Status: 0.0.1 released on 2026-12-13, for game 2.51**, the first release: the map screen, and a preview of the walkable city with real streets round the Star Ferry Pier. The downloads are on the [releases page](https://github.com/Edgemodders/HongKong/releases): the mod's zip, and `HongKong-starter.zip`, the map's project for EDGEmap. It needs RED4ext, redscript, Codeware, TweakXL, ArchiveXL and [REDnode](https://github.com/Edgemodders/REDnode), in their builds for game 2.51, all out since 2026-12-14: RED4ext 1.32.0, Codeware 1.22.0, TweakXL 1.13.0, ArchiveXL 1.29.0 and REDnode 0.97.0, or later. Its 14-step game test passed on those official releases on 2026-12-30 (RED4ext 1.32.3, Codeware 1.23.1, TweakXL 1.13.2, ArchiveXL 1.29.6, REDnode 0.106.3). Its Nexus page is not published yet. The tests are in [docs/testing.md](docs/testing.md).
 
 ## Repo layout
 
